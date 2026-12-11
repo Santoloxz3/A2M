@@ -381,30 +381,3 @@
     syncCarousel();
 
     document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('contactForm').addEventListener('submit', async event => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const status = document.getElementById('formStatus');
-      const text = [
-        localText('Richiesta di contatto A2M Automation', 'A2M Automation project enquiry'),
-        '',
-        localText('Nome', 'Name') + ': ' + data.get('name'),
-        localText('Azienda', 'Company') + ': ' + (data.get('company') || localText('Non indicata', 'Not provided')),
-        'Email: ' + data.get('email'),
-        '',
-        localText('Progetto:', 'Project:'),
-        data.get('message')
-      ].join('\n');
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = localText(
-          'Richiesta copiata. Puoi incollarla nel tuo messaggio email.',
-          'Enquiry copied. You can paste it into your email.'
-        );
-      } catch {
-        status.textContent = localText(
-          'Modulo di anteprima: l’invio email verrà attivato nella versione definitiva.',
-          'Preview form: email delivery will be enabled in the final version.'
-        );
-      }
-    });
