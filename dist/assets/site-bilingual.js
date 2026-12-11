@@ -91,7 +91,7 @@
       let wantsIntroSound = true;
       try { wantsIntroSound = localStorage.getItem('a2m-intro-sound') !== 'off'; } catch {}
       setIntroSound(wantsIntroSound);
-      intro.src = '/assets/a2m-intro-hd.mp4';
+      intro.src = '/assets/a2m-intro-hd.mp4?v=a2m-wordmark';
       intro.play().catch(() => {
         if (soundChangeCount || loader.classList.contains('is-leaving')) return;
         setIntroSound(false);
@@ -386,7 +386,7 @@
       const data = new FormData(event.currentTarget);
       const status = document.getElementById('formStatus');
       const text = [
-        localText('Richiesta di contatto A²M Automation', 'A²M Automation project enquiry'),
+        localText('Richiesta di contatto A2M Automation', 'A2M Automation project enquiry'),
         '',
         localText('Nome', 'Name') + ': ' + data.get('name'),
         localText('Azienda', 'Company') + ': ' + (data.get('company') || localText('Non indicata', 'Not provided')),
