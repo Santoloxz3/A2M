@@ -371,8 +371,7 @@
     .contact-grid { display: block; }
     .contact-panel { border: 1px solid var(--line); padding: clamp(20px, 4vw, 38px); border-radius: 14px; background: #18191b; }
     .contact-panel h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 4vw, 2.55rem); letter-spacing: -.045em; }
-    .contact-description { margin: 0 0 24px; color: #b6b8b5; }
-    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .contact-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
     .contact-actions .button { max-width: 100%; white-space: normal; text-align: center; }
     .company-footer {
       padding: clamp(30px, 4vw, 56px) 0 28px;
