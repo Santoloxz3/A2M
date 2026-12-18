@@ -581,3 +581,19 @@
     @media (max-width: 620px) {
       .team-list { grid-template-columns: 1fr; }
     }
+
+    .team-member .team-email {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--paper);
+      font-size: .875rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .team-member .team-email:hover { color: var(--orange-2); }
+    .team-member .team-email:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    @media (min-width: 621px) and (max-width: 880px) {
+      .team-list { grid-template-columns: 1fr; }
+    }
