@@ -21,7 +21,7 @@
     .brand-copy{display:flex;flex-direction:column;line-height:1.08}
     .brand-copy strong{font-size:1rem;letter-spacing:.035em;font-weight:800}
     .brand-copy span{font-size:.66rem;color:#c7c7c5;letter-spacing:.14em;margin-top:5px}
-    .nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,38px);font-size:.9rem;color:#d5d5d3}
+    .nav-links{display:flex;align-items:center;gap:clamp(18px,2.25vw,38px);font-size:.9rem;color:#d5d5d3}
     .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--orange-2)}
     .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:11px 18px;font-size:.88rem;font-weight:700;transition:transform .2s,background .2s,border-color .2s,color .2s;cursor:pointer;white-space:nowrap}
     .nav-cta:hover,.button:hover{transform:translateY(-2px);border-color:var(--orange);color:white}
@@ -548,3 +548,36 @@
       .nav { gap: clamp(12px, 2vw, 23px); }
     }
     @media (max-width: 740px) { .language-selector { margin-top: 9px; } }
+
+    .team {
+      padding: clamp(42px, 6vw, 88px) 0;
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .team .section-title {
+      margin: 0 0 clamp(20px, 3vw, 36px);
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+    }
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 24px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .team-member {
+      padding: clamp(16px, 2.4vw, 28px);
+      border: 1px solid var(--line);
+      border-top-color: var(--orange);
+      border-radius: 12px;
+      background: var(--ink);
+    }
+    .team-member h3 { margin: 0 0 5px; font-size: clamp(1rem, 1.65vw, 1.25rem); }
+    .team-member p { margin: 0; color: var(--orange-2); font-size: .9rem; }
+    @media (max-width: 740px) {
+      .nav-links { max-height: calc(100dvh - 70px); overflow-y: auto; }
+    }
+    @media (max-width: 620px) {
+      .team-list { grid-template-columns: 1fr; }
+    }
