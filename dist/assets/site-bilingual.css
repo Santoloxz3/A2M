@@ -597,3 +597,32 @@
     @media (min-width: 621px) and (max-width: 880px) {
       .team-list { grid-template-columns: 1fr; }
     }
+
+    .team-member {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: 1fr auto;
+      align-items: start;
+      gap: 12px;
+    }
+    .team-person { align-self: center; }
+    .team-member .team-email { grid-column: 1 / -1; margin: 0; justify-self: start; }
+    .team-card-link {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      color: var(--paper);
+      font-size: .73rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .team-card-link img {
+      display: block;
+      width: 104px;
+      height: 104px;
+      background: white;
+      image-rendering: pixelated;
+    }
+    .team-card-link span { text-decoration: underline; text-underline-offset: .2em; }
+    .team-card-link:hover { color: var(--orange-2); }
+    .team-card-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
