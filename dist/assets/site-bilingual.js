@@ -8,20 +8,60 @@
     const english = document.documentElement.lang === 'en';
     const localText = (italian, translated) => english ? translated : italian;
 
+    const languagePositionKey = 'a2m-language-position';
+    const pageSections = Array.from(document.querySelectorAll('main > section[id], main > .line-metrics[id], .company-footer[id]'));
+    const scrollHeader = document.querySelector('.site-header');
+    const headerHeight = () => scrollHeader.getBoundingClientRect().bottom;
+
     for (const option of document.querySelectorAll('.language-option')) {
       option.addEventListener('click', event => {
-        if (option.getAttribute('aria-current') === 'page' &&
-            !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-          event.preventDefault();
+        const newTab = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+        if (option.getAttribute('aria-current') === 'page') {
+          if (!newTab) event.preventDefault();
           return;
         }
+
         const destination = new URL(option.href);
-        destination.hash = location.hash;
+        const top = window.scrollY === 0;
+        const readingLine = headerHeight() + 1;
+        const section = top ? null : pageSections.findLast(item => item.getBoundingClientRect().top <= readingLine);
+        const bounds = section?.getBoundingClientRect();
+        const progress = bounds?.height
+          ? Math.min(1, Math.max(0, (readingLine - bounds.top) / bounds.height))
+          : 0;
+        destination.hash = section?.id || '';
         option.href = destination.href;
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        try { sessionStorage.setItem('a2m-language-target', destination.pathname); } catch {}
+
+        if (newTab) return;
+
+        try {
+          sessionStorage.setItem('a2m-language-target', destination.pathname);
+          sessionStorage.setItem(languagePositionKey, JSON.stringify({
+            path: destination.pathname,
+            hash: destination.hash,
+            progress,
+          }));
+        } catch {}
       });
     }
+
+    try {
+      const stored = sessionStorage.getItem(languagePositionKey);
+      sessionStorage.removeItem(languagePositionKey);
+      const position = JSON.parse(stored);
+      if (position?.path === location.pathname && position.hash === location.hash) {
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) return;
+          const section = pageSections.find(item => '#' + item.id === position.hash);
+          if (!section) return;
+          const bounds = section.getBoundingClientRect();
+          window.scrollTo({
+            top: scrollY + bounds.top + bounds.height * position.progress - headerHeight() - 1,
+            behavior: 'instant',
+          });
+        }, { once: true });
+      }
+    } catch {}
 
     function syncHeroMotion() {
       if (reducedMotion.matches ||
